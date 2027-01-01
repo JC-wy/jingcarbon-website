@@ -704,6 +704,8 @@ table.spec tbody tr:hover { background: rgba(31, 139, 196, 0.04); }
   object-position: center;
   display: block;
 }
+/* 车间实景图库：4:3 铺满，不留白边 */
+.case-card .img-ph--photo img { object-fit: cover; padding: 0; }
 /* 白底产品图完整展示，不裁切、不拉伸 */
 .product-card .img-ph img,
 .case-card .img-ph img,
