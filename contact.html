@@ -11,12 +11,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <!-- SEO：规范链接与社交分享卡片（正式域名：jingcarbon.com） -->
-  <link rel="canonical" href="https://jingcarbon.com/contact.html">
+  <link rel="canonical" href="https://jingcarbon.com/contact">
   <meta property="og:title" content="Contact Us | Request a Carbon Fiber Quote — JingCarbon">
   <meta property="og:description" content="Contact JingCarbon Future: send an inquiry with your name, email and purchase requirements. Quotes within 48 hours. Phone +852 94091418, email weoscott351@gmail.com.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://jingcarbon.com/contact.html">
+  <meta property="og:url" content="https://jingcarbon.com/contact">
   <meta property="og:image" content="https://jingcarbon.com/assets/cnc.jpg">
+  <meta property="og:image:alt" content="CNC machined carbon fiber parts from JingCarbon">
+  <meta property="og:site_name" content="JingCarbon Future Composites">
+  <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Contact Us | Request a Carbon Fiber Quote — JingCarbon">
   <meta name="twitter:description" content="Contact JingCarbon Future: send an inquiry with your name, email and purchase requirements. Quotes within 48 hours. Phone +852 94091418, email weoscott351@gmail.com.">
@@ -37,6 +40,14 @@
     "addressLocality": "Dezhou",
     "addressRegion": "Shandong",
     "addressCountry": "CN"
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+852 94091418",
+    "email": "weoscott351@gmail.com",
+    "contactType": "sales",
+    "areaServed": "Worldwide",
+    "availableLanguage": ["English", "Chinese"]
   },
   "makesOffer": [
     "Carbon Fiber Sheets",
@@ -61,7 +72,7 @@
       "@type": "ListItem",
       "position": 2,
       "name": "Contact Us",
-      "item": "https://jingcarbon.com/contact.html"
+      "item": "https://jingcarbon.com/contact"
     }
   ]
 }
@@ -113,7 +124,7 @@
           <p class="form-sub">Fields marked <em style="color:var(--c-accent);font-style:normal">*</em> are required. Drawing files can be emailed to us after we reply.</p>
           <form id="inquiryForm" action="https://formspree.io/f/mwledbbw" method="POST" novalidate>
             <!-- 蜜罐：防垃圾提交，正常用户不可见 -->
-            <input type="hidden" name="_next" value="https://jingcarbon.com/thank-you.html">
+            <input type="hidden" name="_next" value="https://jingcarbon.com/thank-you">
             <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="form-grid">
               <div class="form-field">
@@ -143,7 +154,7 @@
             <button type="submit" class="btn btn-accent form-submit">Send Inquiry
               <svg class="arr" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
-            <p class="form-note">We reply within 48 hours (GMT+8, Mon–Sat). Your information is used only to answer this inquiry.</p>
+            <p class="form-note">We reply within 48 hours (GMT+8, Mon–Sat). Your information is used only to answer this inquiry. Read our <a href="privacy-policy.html">Privacy Policy</a>.</p>
             <div class="form-status" id="formStatus" role="status"></div>
           </form>
         </div>
@@ -295,6 +306,7 @@
           <li><a href="about.html">About Us</a></li>
           <li><a href="news.html">News &amp; Insights</a></li>
           <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
         </ul>
       </div>
       <div class="f-col">
