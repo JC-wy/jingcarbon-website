@@ -694,6 +694,7 @@ table.spec tbody tr:hover { background: rgba(31, 139, 196, 0.04); }
   .news-item-head h3 { flex-basis: 100%; order: 3; }
   .back-top { right: 16px; bottom: 16px; }
 }
+.img-ph:has(img) { border: none; background: #fff; }
 .img-ph img {
   width: 100%;
   height: auto;
