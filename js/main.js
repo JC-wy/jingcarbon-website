@@ -86,10 +86,9 @@
     });
   });
 
-  /* ---------- 6. 询盘表单：校验 + AJAX 提交 ----------
-     使用 FormSubmit 免费服务转发到邮箱。
-     【激活方法】首次提交后，FormSubmit 会向邮箱发送确认邮件，
-     点击邮件中的 Activate 按钮即可激活，之后所有询盘都会转发到该邮箱。 */
+  /* ---------- 6. 询盘表单：前端校验 + 原生提交至 Formspree ----------
+     表单 action 指向 Formspree，校验通过后由浏览器原生 POST 提交；
+     如需更换收件邮箱，请在 contact.html 的 form action 中修改 Formspree 表单 ID。 */
   var form = document.getElementById("inquiryForm");
   if (form) {
     var status = document.getElementById("formStatus");
@@ -100,7 +99,6 @@
     }
 
     form.addEventListener("submit", function (e) {
-      e.preventDefault();
 
       var name = form.querySelector('[name="name"]');
       var email = form.querySelector('[name="email"]');
@@ -113,45 +111,12 @@
       if (!message.value.trim()) { setInvalid(message, true); ok = false; } else setInvalid(message, false);
 
       if (!ok) {
+        e.preventDefault();
         status.className = "form-status err";
         status.textContent = "Please fill in the required fields correctly.";
         return;
       }
-
-      var submitBtn = form.querySelector('button[type="submit"]');
-      var original = submitBtn.innerHTML;
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Sending...";
-
-      /* 蜜罐字段：防机器人（正常用户不会填写） */
-      var data = new FormData(form);
-      data.append("_subject", "New Inquiry — JingCarbon Website");
-      data.append("_template", "table");
-      data.append("_captcha", "false");
-
-      fetch("https://formsubmit.co/ajax/weoscott351@gmail.com", {
-        method: "POST",
-        headers: { Accept: "application/json" },
-        body: data
-      })
-        .then(function (res) { return res.json(); })
-        .then(function (res) {
-          if (res.success === "true" || res.success === true) {
-            status.className = "form-status ok";
-            status.textContent = "Thank you! Your inquiry has been sent. We will reply within 24 hours.";
-            form.reset();
-          } else {
-            throw new Error("failed");
-          }
-        })
-        .catch(function () {
-          status.className = "form-status err";
-          status.textContent = "Submission failed. Please email us directly at weoscott351@gmail.com";
-        })
-        .finally(function () {
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = original;
-        });
+      /* 校验通过：不拦截，交由浏览器原生提交到 Formspree */
     });
 
     /* 输入时清除错误态 */
