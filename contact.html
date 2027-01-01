@@ -113,6 +113,7 @@
           <p class="form-sub">Fields marked <em style="color:var(--c-accent);font-style:normal">*</em> are required. Drawing files can be emailed to us after we reply.</p>
           <form id="inquiryForm" action="https://formspree.io/f/mwledbbw" method="POST" novalidate>
             <!-- 蜜罐：防垃圾提交，正常用户不可见 -->
+            <input type="hidden" name="_next" value="https://jingcarbon.com/thank-you.html">
             <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="form-grid">
               <div class="form-field">
@@ -160,7 +161,7 @@
             <div class="cc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" stroke-linejoin="round"/></svg></div>
             <div>
               <h3>Phone / WhatsApp</h3>
-              <p><a href="tel:+85294091418">+852 94091418</a></p>
+              <p><a href="tel:+85294091418">+852 94091418</a><br><a href="https://wa.me/85294091418" target="_blank" rel="noopener" style="color:var(--c-accent);font-weight:600;">Chat on WhatsApp &rarr;</a></p>
             </div>
           </div>
           <div class="contact-card">
@@ -204,6 +205,49 @@
             <div class="f-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
             <h3>Fast &amp; Reliable Reply</h3>
             <p>Quotation within 48 hours. Professional English engineering support for your project requirements.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 采购与交付信息：减少来回沟通，提升询盘质量 -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head section-head--center reveal">
+          <span class="kicker">Ordering &amp; Delivery</span>
+          <h2 class="section-title">Ordering &amp; Logistics</h2>
+          <p class="section-desc">The practical details buyers ask before sending a drawing or placing an order.</p>
+        </div>
+        <div class="features-grid">
+          <div class="feature reveal">
+            <div class="f-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 7h18v13H3zM3 7l3-4h12l3 4M8 12h8"/></svg></div>
+            <h3>MOQ &amp; Samples</h3>
+            <p>Prototypes and small batches are welcome. MOQ depends on layup, tooling and geometry — send your drawing for both prototype and volume options.</p>
+          </div>
+          <div class="feature reveal reveal-delay-1">
+            <div class="f-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3" stroke-linecap="round"/></svg></div>
+            <h3>Lead Time</h3>
+            <p>Standard sheets and tubes generally ship from regular production runs. Custom prototypes are typically completed in 1–2 weeks after drawing confirmation; batch schedules are agreed per order.</p>
+          </div>
+          <div class="feature reveal reveal-delay-2">
+            <div class="f-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></div>
+            <h3>Payment Terms</h3>
+            <p>T/T, PayPal and other arrangements can be discussed to suit your order and procurement process. Proforma invoice issued before production.</p>
+          </div>
+          <div class="feature reveal">
+            <div class="f-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 8l9-4 9 4v9l-9 4-9-4z M3 8l9 4 9-4 M12 12v9"/></svg></div>
+            <h3>Packaging &amp; Shipping</h3>
+            <p>Protective foam and export-grade wooden cases. Worldwide delivery by express, air or sea; FOB, CIF and DDP quotes available on request.</p>
+          </div>
+          <div class="feature reveal reveal-delay-1">
+            <div class="f-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z M14 3v5h5M9 13h6M9 17h4"/></svg></div>
+            <h3>Drawing Formats</h3>
+            <p>STEP, IGES, DXF, DWG and PDF accepted. Physical samples are also welcome for reverse engineering and DFM review before production.</p>
+          </div>
+          <div class="feature reveal reveal-delay-2">
+            <div class="f-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3 4 7v5c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V7z M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>Quote &amp; Support</h3>
+            <p>Engineering feedback and quotation within 48 hours (GMT+8, Mon–Sat), in English, with material and process recommendations for your application.</p>
           </div>
         </div>
       </div>
@@ -278,5 +322,11 @@
   </button>
 
   <script src="js/main.js"></script>
+
+  <!-- WhatsApp 一键询盘（悬浮） -->
+  <a class="wa-float" href="https://wa.me/85294091418?text=Hello%20JingCarbon%2C%20I%20would%20like%20a%20quote%20for%20carbon%20fiber%20parts." target="_blank" rel="noopener" aria-label="Chat with JingCarbon on WhatsApp">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.4 7.5L3 20.5l1.4-4.9A8.5 8.5 0 1 1 20.5 11.6z" stroke-linejoin="round"/><path d="M9 9.2c.3 1.8 1.9 3.7 3.8 4.1l1-1.2 1.9.9-.5 1.6c-2.8.4-6.3-2.3-6.8-5.4l1.6-.5z" stroke-linejoin="round"/></svg>
+    <span>WhatsApp Us</span>
+  </a>
 </body>
 </html>

@@ -1,10 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- 网站地图：帮 Google/Bing 快速发现全部页面。正式域名：jingcarbon.com -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://jingcarbon.com/</loc><priority>1.0</priority><changefreq>weekly</changefreq></url>
-  <url><loc>https://jingcarbon.com/products.html</loc><priority>0.95</priority></url>
-  <url><loc>https://jingcarbon.com/factory.html</loc><priority>0.8</priority></url>
-  <url><loc>https://jingcarbon.com/about.html</loc><priority>0.6</priority></url>
-  <url><loc>https://jingcarbon.com/news.html</loc><priority>0.7</priority><changefreq>weekly</changefreq></url>
-  <url><loc>https://jingcarbon.com/contact.html</loc><priority>0.85</priority></url>
+  <url><loc>https://jingcarbon.com/</loc>
+    <lastmod>2027-01-01</lastmod><priority>1.0</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://jingcarbon.com/products.html</loc>
+    <lastmod>2027-01-01</lastmod><priority>0.95</priority></url>
+  <url><loc>https://jingcarbon.com/factory.html</loc>
+    <lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://jingcarbon.com/about.html</loc>
+    <lastmod>2027-01-01</lastmod><priority>0.6</priority></url>
+  <url><loc>https://jingcarbon.com/news.html</loc>
+    <lastmod>2027-01-01</lastmod><priority>0.7</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://jingcarbon.com/contact.html</loc>
+    <lastmod>2027-01-01</lastmod><priority>0.85</priority></url>
 </urlset>
