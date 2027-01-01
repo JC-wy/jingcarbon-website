@@ -310,7 +310,7 @@ input, textarea, select { font-family: inherit; font-size: 1rem; }
   transform: translateY(-6px); border-color: rgba(31, 139, 196, 0.45);
   box-shadow: 0 24px 50px rgba(31, 139, 196, 0.12);
 }
-.product-card .img-ph { min-height: 230px; }
+.product-card .img-ph { aspect-ratio: 4 / 3; min-height: 0; border-style: solid; }
 .product-card .pc-body { padding: 28px; display: flex; flex-direction: column; flex: 1; }
 .product-card h3 {
   font-family: var(--font-head); font-size: 1.45rem; font-weight: 600;
@@ -373,7 +373,7 @@ input, textarea, select { font-family: inherit; font-size: 1rem; }
   transition: transform 0.3s var(--ease), border-color 0.3s;
 }
 .post-card:hover, .case-card:hover { transform: translateY(-5px); border-color: rgba(31, 139, 196, 0.42); }
-.post-card .img-ph, .case-card .img-ph { min-height: 190px; }
+.post-card .img-ph, .case-card .img-ph { aspect-ratio: 4 / 3; min-height: 0; border-style: solid; }
 .pc-meta {
   display: flex; align-items: center; gap: 12px;
   padding: 16px 24px 0; font-size: 0.78rem; color: var(--c-text-faint);
@@ -432,7 +432,7 @@ table.spec tbody tr:hover { background: rgba(31, 139, 196, 0.04); }
 
 /* ---------- 双栏内容区（图文混排） ---------- */
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-.split .img-ph { min-height: 380px; border-radius: var(--radius-lg); border: 1px solid var(--c-line); }
+.split .img-ph { aspect-ratio: 4 / 3; min-height: 0; border-radius: var(--radius-lg); border: 1px solid var(--c-line); }
 .checklist { display: grid; gap: 14px; margin-top: 28px; }
 .checklist li { display: flex; gap: 14px; align-items: flex-start; color: var(--c-text-dim); }
 .checklist .ck {
@@ -694,12 +694,22 @@ table.spec tbody tr:hover { background: rgba(31, 139, 196, 0.04); }
   .news-item-head h3 { flex-basis: 100%; order: 3; }
   .back-top { right: 16px; bottom: 16px; }
 }
+.img-ph:has(img) { position: relative; }
 .img-ph img {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
-  max-height: 520px;
+  height: 100%;
   object-fit: cover;
+  object-position: center;
   display: block;
+}
+/* 白底产品图完整展示，不裁切、不拉伸 */
+.product-card .img-ph img,
+.case-card .img-ph img,
+.post-card .img-ph img {
+  object-fit: contain;
+  padding: 10px;
 }
 /* ---------- WhatsApp 悬浮询盘按钮（外贸即时沟通） ---------- */
 .wa-float {
