@@ -86,19 +86,30 @@
     });
   });
 
-  /* ---------- 6. 询盘表单：前端校验 + 原生提交至 Formspree ----------
-     表单 action 指向 Formspree，校验通过后由浏览器原生 POST 提交；
+  /* ---------- 6. 询盘表单：前端校验 + AJAX 提交 Formspree 后跳转品牌感谢页 ----------
+     表单 action 指向 Formspree，校验通过后用 fetch 异步提交（Accept: application/json），
+     成功后跳转 thank-you.html；失败则在表单内给出英文提示并恢复提交按钮。
      如需更换收件邮箱，请在 contact.html 的 form action 中修改 Formspree 表单 ID。 */
   var form = document.getElementById("inquiryForm");
   if (form) {
     var status = document.getElementById("formStatus");
+    var submitBtn = form.querySelector('button[type="submit"]');
+    var submitting = false;
 
     function setInvalid(input, invalid) {
       var field = input.closest(".form-field");
       if (field) field.classList.toggle("invalid", invalid);
     }
 
+    function setStatus(type, text) {
+      if (!status) return;
+      status.className = "form-status" + (type ? " " + type : "");
+      status.textContent = text;
+    }
+
     form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (submitting) return;
 
       var name = form.querySelector('[name="name"]');
       var email = form.querySelector('[name="email"]');
@@ -111,12 +122,39 @@
       if (!message.value.trim()) { setInvalid(message, true); ok = false; } else setInvalid(message, false);
 
       if (!ok) {
-        e.preventDefault();
-        status.className = "form-status err";
-        status.textContent = "Please fill in the required fields correctly.";
+        setStatus("err", "Please fill in the required fields correctly.");
         return;
       }
-      /* 校验通过：不拦截，交由浏览器原生提交到 Formspree */
+
+      submitting = true;
+      var originalLabel = submitBtn ? submitBtn.innerHTML : "";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending...";
+      }
+      setStatus("", "");
+
+      fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { "Accept": "application/json" }
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          if (data && data.ok === false) throw new Error("Formspree rejected submission");
+          window.location.href = "thank-you.html";
+        })
+        .catch(function () {
+          submitting = false;
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalLabel;
+          }
+          setStatus("err", "Sorry, we could not send your inquiry. Please try again or email us directly.");
+        });
     });
 
     /* 输入时清除错误态 */
